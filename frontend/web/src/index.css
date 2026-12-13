@@ -1,0 +1,29 @@
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--cc-bg, #F7F5F0);
+  color: var(--cc-text-primary, #202936);
+  font-family: var(--cc-font-sans, "Inter", sans-serif);
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+::selection {
+  background: rgba(22, 119, 210, 0.16);
+  color: #202936;
+}

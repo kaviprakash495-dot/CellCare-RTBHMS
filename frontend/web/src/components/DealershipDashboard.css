@@ -1,0 +1,116 @@
+.cc-dlr-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  animation: ccOverviewIn 0.3s ease-out both;
+}
+
+.cc-dlr-badge-box {
+  padding: 10px 12px;
+  border-radius: 13px;
+  background: rgba(22, 119, 210, 0.08);
+  border: 1px solid rgba(22, 119, 210, 0.18);
+}
+
+.cc-dlr-badge-box span {
+  display: block;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--cc-accent-blue);
+}
+
+.cc-dlr-badge-box strong {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--cc-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cc-dlr-vehicle-picker label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--cc-text-secondary);
+}
+
+.cc-dlr-vehicle-picker select {
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1px solid var(--cc-border);
+  background: var(--cc-surface);
+  color: var(--cc-text-primary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.cc-dlr-reg-form {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.cc-dlr-reg-form input {
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1px solid var(--cc-border);
+  background: var(--cc-bg);
+  color: var(--cc-text-primary);
+  font-size: 13px;
+}
+
+.cc-dlr-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.cc-search-input {
+  flex: 1;
+  min-width: 220px;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--cc-border);
+  background: var(--cc-bg);
+  color: var(--cc-text-primary);
+  font-size: 13.5px;
+}
+
+.cc-table-btn {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--cc-border);
+  background: var(--cc-bg);
+  color: var(--cc-text-primary);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cc-table-btn:hover {
+  background: var(--cc-accent-blue);
+  border-color: var(--cc-accent-blue);
+  color: #FFFFFF;
+}
+
+@media (max-width: 1024px) {
+  .cc-dlr-reg-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .cc-dlr-reg-form {
+    grid-template-columns: 1fr;
+  }
+}

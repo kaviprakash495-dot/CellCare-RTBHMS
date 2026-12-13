@@ -1,0 +1,25 @@
+:root {
+  --cc-bg: #F7F5F0;
+  --cc-surface: #FFFFFF;
+  --cc-surface-muted: #FAF9F6;
+  --cc-text-primary: #202936;
+  --cc-text-secondary: #89909A;
+  --cc-accent-orange: #E98C54;
+  --cc-accent-blue: #1677D2;
+  --cc-green: #45B88A;
+  --cc-warning: #E9B75B;
+  --cc-critical: #E47777;
+  --cc-border: #ECEAE5;
+
+  --cc-shadow-sm: 0 2px 8px rgba(32, 41, 54, 0.04);
+  --cc-shadow-md: 0 12px 32px rgba(32, 41, 54, 0.06);
+  --cc-shadow-lg: 0 20px 48px rgba(32, 41, 54, 0.08);
+
+  --cc-radius-sm: 12px;
+  --cc-radius-md: 18px;
+  --cc-radius-lg: 24px;
+  --cc-radius-pill: 999px;
+
+  --cc-font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --cc-font-display: "Manrope", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+}

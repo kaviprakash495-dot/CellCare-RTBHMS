@@ -1,0 +1,38 @@
+
+services:
+  - type: web
+    name: cellcare-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn src.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: APP_NAME
+        value: CellCare
+      - key: APP_ENV
+        value: production
+      - key: DEBUG
+        value: "False"
+      - key: SQL_ECHO
+        value: "false"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: cellcare-postgres
+          property: connectionString
+      - key: CORS_ORIGINS
+        sync: false
+
+  - type: web
+    name: cellcare-web
+    runtime: static
+    rootDir: frontend/web
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_API_URL
+        sync: false

@@ -1,0 +1,298 @@
+{
+  "trained_at": "2026-12-10T06:54:31.692527+00:00",
+  "dataset": {
+    "name": "CALCE CS2 (CS2_35, CS2_36, CS2_37, CS2_38)",
+    "total_valid_cycles": 3907,
+    "cells": [
+      "CS2_35",
+      "CS2_36",
+      "CS2_37",
+      "CS2_38"
+    ],
+    "reference_capacity_ah": 1.1,
+    "eol_threshold_soh_percentage": 80.0
+  },
+  "soh_prediction_model": {
+    "selected_model": "Random Forest",
+    "features": [
+      "discharge_mean_voltage_v",
+      "discharge_min_voltage_v",
+      "discharge_max_voltage_v",
+      "discharge_std_voltage_v",
+      "discharge_voltage_drop_v",
+      "discharge_dv_dt_mean",
+      "charge_mean_voltage_v",
+      "charge_cv_fraction",
+      "internal_resistance_ohm"
+    ],
+    "excluded_leaky_features": [
+      "discharge_capacity_ah",
+      "discharge_energy_wh",
+      "discharge_duration_s",
+      "cycle_number"
+    ],
+    "cv_metrics": {
+      "model_name": "Random Forest",
+      "validation_method": "Leave-One-Cell-Out GroupKFold (4 cells)",
+      "mae": 1.3219,
+      "rmse": 2.1257,
+      "r2": 0.9883,
+      "folds": [
+        {
+          "held_out_cell": "CS2_38",
+          "mae": 1.9233,
+          "rmse": 3.3017,
+          "r2": 0.973
+        },
+        {
+          "held_out_cell": "CS2_37",
+          "mae": 0.9772,
+          "rmse": 1.2738,
+          "r2": 0.9949
+        },
+        {
+          "held_out_cell": "CS2_35",
+          "mae": 1.1234,
+          "rmse": 1.5253,
+          "r2": 0.994
+        },
+        {
+          "held_out_cell": "CS2_36",
+          "mae": 1.1903,
+          "rmse": 1.5457,
+          "r2": 0.9945
+        }
+      ]
+    },
+    "model_comparison": [
+      {
+        "model_name": "Ridge Regression (Baseline)",
+        "validation_method": "Leave-One-Cell-Out GroupKFold (4 cells)",
+        "mae": 2.9786,
+        "rmse": 5.563,
+        "r2": 0.9198,
+        "folds": [
+          {
+            "held_out_cell": "CS2_38",
+            "mae": 4.798,
+            "rmse": 9.3174,
+            "r2": 0.7848
+          },
+          {
+            "held_out_cell": "CS2_37",
+            "mae": 2.2114,
+            "rmse": 2.8259,
+            "r2": 0.9747
+          },
+          {
+            "held_out_cell": "CS2_35",
+            "mae": 2.1134,
+            "rmse": 3.0548,
+            "r2": 0.9761
+          },
+          {
+            "held_out_cell": "CS2_36",
+            "mae": 2.5515,
+            "rmse": 3.4934,
+            "r2": 0.9719
+          }
+        ]
+      },
+      {
+        "model_name": "Random Forest",
+        "validation_method": "Leave-One-Cell-Out GroupKFold (4 cells)",
+        "mae": 1.3219,
+        "rmse": 2.1257,
+        "r2": 0.9883,
+        "folds": [
+          {
+            "held_out_cell": "CS2_38",
+            "mae": 1.9233,
+            "rmse": 3.3017,
+            "r2": 0.973
+          },
+          {
+            "held_out_cell": "CS2_37",
+            "mae": 0.9772,
+            "rmse": 1.2738,
+            "r2": 0.9949
+          },
+          {
+            "held_out_cell": "CS2_35",
+            "mae": 1.1234,
+            "rmse": 1.5253,
+            "r2": 0.994
+          },
+          {
+            "held_out_cell": "CS2_36",
+            "mae": 1.1903,
+            "rmse": 1.5457,
+            "r2": 0.9945
+          }
+        ]
+      },
+      {
+        "model_name": "Extra Trees",
+        "validation_method": "Leave-One-Cell-Out GroupKFold (4 cells)",
+        "mae": 1.689,
+        "rmse": 3.9834,
+        "r2": 0.9589,
+        "folds": [
+          {
+            "held_out_cell": "CS2_38",
+            "mae": 3.2342,
+            "rmse": 7.2237,
+            "r2": 0.8707
+          },
+          {
+            "held_out_cell": "CS2_37",
+            "mae": 0.9558,
+            "rmse": 1.2164,
+            "r2": 0.9953
+          },
+          {
+            "held_out_cell": "CS2_35",
+            "mae": 1.1001,
+            "rmse": 1.5058,
+            "r2": 0.9942
+          },
+          {
+            "held_out_cell": "CS2_36",
+            "mae": 1.2667,
+            "rmse": 1.6289,
+            "r2": 0.9939
+          }
+        ]
+      },
+      {
+        "model_name": "Gradient Boosting",
+        "validation_method": "Leave-One-Cell-Out GroupKFold (4 cells)",
+        "mae": 1.6774,
+        "rmse": 3.5599,
+        "r2": 0.9672,
+        "folds": [
+          {
+            "held_out_cell": "CS2_38",
+            "mae": 2.9985,
+            "rmse": 6.3325,
+            "r2": 0.9006
+          },
+          {
+            "held_out_cell": "CS2_37",
+            "mae": 1.0191,
+            "rmse": 1.2862,
+            "r2": 0.9948
+          },
+          {
+            "held_out_cell": "CS2_35",
+            "mae": 1.1093,
+            "rmse": 1.4432,
+            "r2": 0.9947
+          },
+          {
+            "held_out_cell": "CS2_36",
+            "mae": 1.415,
+            "rmse": 1.7823,
+            "r2": 0.9927
+          }
+        ]
+      },
+      {
+        "model_name": "HistGradientBoosting",
+        "validation_method": "Leave-One-Cell-Out GroupKFold (4 cells)",
+        "mae": 1.585,
+        "rmse": 3.1074,
+        "r2": 0.975,
+        "folds": [
+          {
+            "held_out_cell": "CS2_38",
+            "mae": 2.6351,
+            "rmse": 5.3739,
+            "r2": 0.9284
+          },
+          {
+            "held_out_cell": "CS2_37",
+            "mae": 1.0849,
+            "rmse": 1.3984,
+            "r2": 0.9938
+          },
+          {
+            "held_out_cell": "CS2_35",
+            "mae": 1.153,
+            "rmse": 1.4922,
+            "r2": 0.9943
+          },
+          {
+            "held_out_cell": "CS2_36",
+            "mae": 1.332,
+            "rmse": 1.7276,
+            "r2": 0.9931
+          }
+        ]
+      }
+    ]
+  },
+  "degradation_forecast_model": {
+    "selected_model": "HistGradientBoosting",
+    "features": [
+      "current_cycle",
+      "current_soh",
+      "horizon_cycles"
+    ],
+    "forecast_horizons_cycles": [
+      10,
+      25,
+      50,
+      100,
+      150,
+      200,
+      250,
+      300
+    ],
+    "cv_metrics": {
+      "model_name": "HistGradientBoosting",
+      "validation_method": "Leave-One-Cell-Out GroupKFold (Horizon Pairs)",
+      "horizon_pairs": 6739,
+      "mae": 3.0189,
+      "rmse": 4.5417,
+      "r2": 0.9463
+    },
+    "model_comparison": [
+      {
+        "model_name": "Ridge Regression (Baseline)",
+        "validation_method": "Leave-One-Cell-Out GroupKFold (Horizon Pairs)",
+        "horizon_pairs": 6739,
+        "mae": 5.5253,
+        "rmse": 7.215,
+        "r2": 0.8646
+      },
+      {
+        "model_name": "Random Forest",
+        "validation_method": "Leave-One-Cell-Out GroupKFold (Horizon Pairs)",
+        "horizon_pairs": 6739,
+        "mae": 3.0526,
+        "rmse": 4.6079,
+        "r2": 0.9448
+      },
+      {
+        "model_name": "HistGradientBoosting",
+        "validation_method": "Leave-One-Cell-Out GroupKFold (Horizon Pairs)",
+        "horizon_pairs": 6739,
+        "mae": 3.0189,
+        "rmse": 4.5417,
+        "r2": 0.9463
+      }
+    ],
+    "rul_cv_evaluation": {
+      "samples": 158,
+      "mae_cycles": 267.64,
+      "rmse_cycles": 318.25
+    }
+  },
+  "limitations": [
+    "Trained exclusively on laboratory CALCE CS2 1.1 Ah LiCoO2 cells cycled under constant-current/constant-voltage conditions.",
+    "Laboratory cells operate without variable EV driving loads, regenerative braking pulses, or ambient thermal telemetry.",
+    "Vehicle pack forecasts anchor the laboratory degradation model at the vehicle's recorded SOH and cycle count and are strictly experimental.",
+    "Experimental RUL estimates represent cycle projections to an 80% SOH threshold with uncertainty bounds, never a guaranteed battery replacement date."
+  ]
+}

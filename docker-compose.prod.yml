@@ -1,0 +1,29 @@
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      APP_NAME: CellCare
+      APP_ENV: production
+      DEBUG: "False"
+      ENABLE_API_DOCS: "true"
+      SQL_ECHO: "false"
+      DATABASE_URL: ${DOCKER_DATABASE_URL:?Set DOCKER_DATABASE_URL in .env}
+      CORS_ORIGINS: "http://localhost:4173,http://127.0.0.1:4173"
+    ports:
+      - "8000:8000"
+
+  web:
+    build:
+      context: ./frontend/web
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: ${VITE_API_URL:-http://localhost:8000/api/v1/battery-health/1}
+    restart: unless-stopped
+    depends_on:
+      - api
+    ports:
+      - "4173:80"

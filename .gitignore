@@ -1,0 +1,49 @@
+# Python environment
+.venv/
+__pycache__/
+*.py[cod]
+
+# Environment secrets
+.env
+frontend/web/.env
+frontend/web/.env.production
+
+# Backups & SQL dumps
+backups/
+*.sql
+
+# Node / Vite frontend
+frontend/web/node_modules/
+frontend/web/dist/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# System files
+.DS_Store
+
+# Logs & temp
+*.log
+*.tmp
+
+# Local datasets and generated files
+dataset/
+reports/
+output/
+
+# Model artifacts
+*.pkl
+*.joblib
+*.h5
+*.pt
+*.pth
+
+# Include CellCare production ML models
+!models/degradation_forecaster.joblib
+!models/soh_model.joblib
+!models/model_metadata.json
+
+# Python testing and coverage
+.pytest_cache/
+.coverage
+htmlcov/
