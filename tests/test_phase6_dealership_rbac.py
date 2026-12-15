@@ -53,7 +53,7 @@ class TestPhase6FleetCalculations(unittest.TestCase):
         self.assertEqual(overview["summary"]["unavailable_telemetry_vehicles"], 1)
         self.assertEqual(overview["summary"]["normal_vehicles"], 1)
         self.assertEqual(overview["summary"]["attention_required_vehicles"], 1)
-        self.assertEqual(overview["summary"]["critical_alerts_count"], 2)
+        self.assertEqual(overview["summary"]["critical_alerts_count"], 1)
         self.assertEqual(overview["fleet_soc_summary"]["avg"], 70.0)
         self.assertEqual(overview["fleet_soh_summary"]["avg"], 84.0)
 

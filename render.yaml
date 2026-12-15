@@ -1,10 +1,10 @@
-
 services:
   - type: web
     name: cellcare-api
     runtime: python
     plan: free
-    buildCommand: pip install -r requirements.txt
+    region: singapore
+    buildCommand: pip install -r requirements-prod.txt
     startCommand: uvicorn src.main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /health
     envVars:
@@ -18,7 +18,7 @@ services:
         value: "false"
       - key: DATABASE_URL
         fromDatabase:
-          name: cellcare-postgres
+          name: cellcare-rtbhms-db
           property: connectionString
       - key: CORS_ORIGINS
         sync: false
