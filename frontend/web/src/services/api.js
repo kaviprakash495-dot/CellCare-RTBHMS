@@ -129,6 +129,7 @@ export function fetchBatteryAnalytics(vehicleId, filters = {}) {
   );
 }
 
+
 // Telemetry
 
 export function fetchTelemetryHistory(vehicleId, limit = 100) {
@@ -138,6 +139,11 @@ export function fetchTelemetryHistory(vehicleId, limit = 100) {
     `/telemetry/${encodeURIComponent(vehicleId)}?${params.toString()}`
   );
 }
+
+export function saveTelemetry(payload) {
+  return post("/telemetry/", payload);
+}
+
 
 // Predictions
 

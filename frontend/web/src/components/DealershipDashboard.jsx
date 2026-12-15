@@ -24,6 +24,7 @@ import {
   fetchDealershipOverview,
   fetchDealershipVehicleDetail,
   registerDealershipVehicle,
+  saveTelemetry,
 } from "../services/api";
 import "./DealershipDashboard.css";
 
@@ -74,6 +75,17 @@ export default function DealershipDashboard({
   const [vehicleDetail, setVehicleDetail] = useState(null);
   const [detailLoading, setDetailLoading] = useState(false);
   const [detailError, setDetailError] = useState("");
+
+  const [telemetryForm, setTelemetryForm] = useState({
+    soc_percentage: "",
+    voltage_v: "",
+    current_a: "",
+    temperature_c: "",
+    cycle_count: "",
+  });
+  const [telemetrySaving, setTelemetrySaving] = useState(false);
+  const [telemetryMessage, setTelemetryMessage] = useState("");
+  const [telemetryError, setTelemetryError] = useState("");
 
   const [searchQuery, setSearchQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
@@ -215,6 +227,52 @@ export default function DealershipDashboard({
     }
   }
 
+  async function handleSaveTelemetry(event) {
+    event.preventDefault();
+    if (!vehicleDetail?.vehicle?.id) {
+      setTelemetryError("Select a vehicle before saving telemetry.");
+      return;
+    }
+
+    setTelemetrySaving(true);
+    setTelemetryMessage("");
+    setTelemetryError("");
+
+    const payload = {
+      vehicle_id: Number(vehicleDetail.vehicle.id),
+      soc_percentage: Number(telemetryForm.soc_percentage),
+      voltage_v: Number(telemetryForm.voltage_v),
+      current_a: Number(telemetryForm.current_a),
+      temperature_c: Number(telemetryForm.temperature_c),
+      cycle_count: Number(telemetryForm.cycle_count),
+    };
+
+    try {
+      const result = await saveTelemetry(payload);
+      const [detail] = await Promise.all([
+        fetchDealershipVehicleDetail(vehicleDetail.vehicle.id),
+        loadOverview(),
+      ]);
+      setVehicleDetail(detail);
+      setTelemetryMessage(
+        `${result.message || "Telemetry saved successfully"} (Record #${result.telemetry_id}).`
+      );
+      setTelemetryForm({
+        soc_percentage: "",
+        voltage_v: "",
+        current_a: "",
+        temperature_c: "",
+        cycle_count: "",
+      });
+    } catch (err) {
+      setTelemetryError(
+        err instanceof Error ? err.message : "Unable to save telemetry."
+      );
+    } finally {
+      setTelemetrySaving(false);
+    }
+  }
+
   function exportFleetJson() {
     const payload = {
       platform: "CellCare Dealership Fleet Analytics (Research Prototype)",
@@ -250,6 +308,13 @@ export default function DealershipDashboard({
       "battery_status",
       "warnings_count",
     ];
+    // Quote every CSV cell and escape embedded quotes so commas/newlines
+    // in registration numbers or names do not shift the exported columns.
+    const csvCell = (value) => {
+      const text = value === null || value === undefined ? "" : String(value);
+      return `"${text.replace(/"/g, '""')}"`;
+    };
+
     const rows = vehicles.map((v) =>
       [
         v.id,
@@ -266,11 +331,11 @@ export default function DealershipDashboard({
         v.cycle_count ?? "",
         v.battery_status,
         v.warnings_count,
-      ].join(",")
+      ].map(csvCell).join(",")
     );
     triggerDownload(
       `cellcare-fleet-${overview?.dealership?.code || "svc"}.csv`,
-      [headers.join(","), ...rows].join("\n"),
+      [headers.map(csvCell).join(","), ...rows].join("\r\n"),
       "text/csv;charset=utf-8;"
     );
   }
@@ -882,6 +947,77 @@ export default function DealershipDashboard({
                       </div>
                     </article>
                   </div>
+
+                  <article className="cc-card">
+                    <h3>Add Simulated Battery Telemetry</h3>
+                    <p className="cc-muted-copy">
+                      Enter a new reading for vehicle #{vehicleDetail.vehicle.id}.
+                      These values are prototype/simulated data, not live vehicle measurements.
+                    </p>
+                    <form className="cc-dlr-reg-form" onSubmit={handleSaveTelemetry}>
+                      <input
+                        type="number"
+                        min="0"
+                        max="100"
+                        step="0.1"
+                        placeholder="SOC (%)"
+                        value={telemetryForm.soc_percentage}
+                        onChange={(e) => setTelemetryForm((p) => ({ ...p, soc_percentage: e.target.value }))}
+                        required
+                      />
+                      <input
+                        type="number"
+                        min="0"
+                        step="0.1"
+                        placeholder="Voltage (V)"
+                        value={telemetryForm.voltage_v}
+                        onChange={(e) => setTelemetryForm((p) => ({ ...p, voltage_v: e.target.value }))}
+                        required
+                      />
+                      <input
+                        type="number"
+                        step="0.1"
+                        placeholder="Current (A)"
+                        value={telemetryForm.current_a}
+                        onChange={(e) => setTelemetryForm((p) => ({ ...p, current_a: e.target.value }))}
+                        required
+                      />
+                      <input
+                        type="number"
+                        step="0.1"
+                        placeholder="Temperature (°C)"
+                        value={telemetryForm.temperature_c}
+                        onChange={(e) => setTelemetryForm((p) => ({ ...p, temperature_c: e.target.value }))}
+                        required
+                      />
+                      <input
+                        type="number"
+                        min="0"
+                        step="1"
+                        placeholder="Cycle count"
+                        value={telemetryForm.cycle_count}
+                        onChange={(e) => setTelemetryForm((p) => ({ ...p, cycle_count: e.target.value }))}
+                        required
+                      />
+                      <button
+                        type="submit"
+                        className="cc-control-btn is-primary"
+                        disabled={telemetrySaving}
+                      >
+                        {telemetrySaving ? "Saving..." : "Save Telemetry"}
+                      </button>
+                    </form>
+                    {telemetryMessage && (
+                      <p className="cc-muted-note" role="status" style={{ marginTop: 10 }}>
+                        {telemetryMessage}
+                      </p>
+                    )}
+                    {telemetryError && (
+                      <div className="cc-inline-banner is-error" role="alert" style={{ marginTop: 10 }}>
+                        {telemetryError}
+                      </div>
+                    )}
+                  </article>
 
                   <article className="cc-card">
                     <h3>Telemetry History ({vehicleDetail.soc_analytics?.series?.length ?? 0} points)</h3>
